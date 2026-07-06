@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sanku marin and Engineering Works | Precision Machining &amp; Hydraulic Press Manufacturing</title>
+<meta name="description" content="sanku marin and Engineering Works — Hydraulic press machines, precision lathe work, fabrication, industrial storage tanks &amp; oil extraction plants. Gujarat, India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   sanku marin and Engineering Work — Design Tokens
+   ========================================================= */
+:root{
+  --blue-deep:#002F5F;
+  --blue:#0057B8;
+  --blue-light:#1E7FE0;
+  --orange:#FF7A00;
+  --orange-dark:#D96400;
+  --steel:#E8ECF1;
+  --steel-line:#C6CEDA;
+  --charcoal:#161B22;
+  --ink:#2B3140;
+  --white:#FFFFFF;
+  --radius:6px;
+  --font-display:'Oswald',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --shadow-md:0 8px 24px rgba(0,47,95,.12);
+  --shadow-lg:0 20px 48px rgba(0,47,95,.22);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--white);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+h1,h2,h3,h4,h5{font-family:var(--font-display);font-weight:600;color:var(--blue-deep);line-height:1.15;letter-spacing:.2px;}
+.accent{color:var(--orange);}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+input,textarea{font-family:inherit;}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
+
+/* =========================================================
+   LOADER
+   ========================================================= */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--blue-deep);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .6s ease, visibility .6s ease;
+}
+#loader.hide{opacity:0;visibility:hidden;}
+.loader-inner{text-align:center;color:var(--white);}
+.loader-gear{
+  width:56px;height:56px;margin:0 auto 16px;
+  border:5px solid rgba(255,255,255,.25);
+  border-top-color:var(--orange);
+  border-radius:50%;
+  animation:spin 0.9s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loader-inner span{font-family:var(--font-display);letter-spacing:3px;font-size:.85rem;}
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--steel-line);
+  transition:box-shadow .3s ease, background .3s ease;
+}
+#navbar.scrolled{box-shadow:0 4px 20px rgba(0,47,95,.1);}
+.nav-wrap{
+  max-width:1280px;margin:0 auto;padding:12px 24px;
+  display:flex;align-items:center;gap:24px;
+}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;}
+.brand img{width:42px;height:42px;object-fit:cover;border-radius:50%;border:2px solid var(--orange);}
+.brand-text{display:flex;flex-direction:column;line-height:1.1;}
+.brand-text strong{font-family:var(--font-display);color:var(--blue-deep);font-size:1.05rem;letter-spacing:1px;}
+.brand-text span{font-size:.62rem;color:var(--orange);letter-spacing:2px;font-weight:600;}
+
+#mainNav ul{display:flex;gap:28px;}
+.nav-link{
+  font-size:.92rem;font-weight:500;color:var(--ink);position:relative;padding:6px 0;
+}
+.nav-link::after{
+  content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange);
+  transition:width .25s ease;
+}
+.nav-link:hover::after,.nav-link.active::after{width:100%;}
+.nav-link.active{color:var(--blue);}
+
+.nav-cta{
+  background:var(--orange);color:var(--white);padding:9px 18px;border-radius:30px;
+  font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:6px;
+  transition:background .2s ease, transform .2s ease;
+}
+.nav-cta:hover{background:var(--orange-dark);transform:translateY(-1px);}
+
+#hamburger{display:none;flex-direction:column;gap:5px;width:28px;}
+#hamburger span{display:block;height:2px;background:var(--blue-deep);border-radius:2px;transition:.3s;}
+#hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+#hamburger.open span:nth-child(2){opacity:0;}
+#hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  background:linear-gradient(160deg,var(--blue-deep) 0%,var(--blue) 60%,var(--blue-light) 100%);
+  padding:140px 24px 80px;overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),
+                    linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(circle at 70% 40%,black 0%,transparent 75%);
+}
+.hero::after{
+  content:"";position:absolute;right:-10%;bottom:-15%;width:60%;height:80%;
+  background:radial-gradient(circle,rgba(255,122,0,.25),transparent 65%);
+  pointer-events:none;
+}
+.hero-content{max-width:780px;margin:0 auto;position:relative;z-index:2;text-align:left;}
+.eyebrow{
+  font-family:var(--font-mono);color:var(--orange);letter-spacing:3px;font-size:.75rem;margin-bottom:16px;
+}
+.hero h1{color:var(--white);font-size:clamp(2.1rem,5vw,3.4rem);margin-bottom:20px;}
+.hero-sub{color:rgba(255,255,255,.82);font-size:1.05rem;max-width:600px;margin-bottom:32px;}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:56px;}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:4px;
+  font-weight:600;font-size:.92rem;transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn-primary{background:var(--orange);color:var(--white);}
+.btn-primary:hover{background:var(--orange-dark);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.btn-outline{border:2px solid rgba(255,255,255,.5);color:var(--white);}
+.btn-outline:hover{background:rgba(255,255,255,.1);transform:translateY(-2px);}
+.btn-whatsapp{background:#25D366;color:var(--white);}
+.btn-whatsapp:hover{background:#1DA851;transform:translateY(-2px);}
+
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:640px;border-top:1px solid rgba(255,255,255,.2);padding-top:28px;}
+.stat{color:var(--white);}
+.stat .counter{font-family:var(--font-display);font-size:2rem;color:var(--orange);display:block;}
+.stat small{font-size:.72rem;letter-spacing:.5px;color:rgba(255,255,255,.75);}
+
+/* =========================================================
+   SHARED SECTION STYLES
+   ========================================================= */
+.section{padding:100px 24px;max-width:1280px;margin:0 auto;}
+.section-head{text-align:center;max-width:640px;margin:0 auto 56px;}
+.section-head .eyebrow{color:var(--orange);}
+.section-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);}
+.section-note{color:#5b6373;margin-top:10px;}
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start;}
+.about-media{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);}
+.about-media img{width:100%;height:420px;object-fit:cover;}
+.plate{
+  position:absolute;left:16px;bottom:16px;background:var(--blue-deep);color:var(--white);
+  font-family:var(--font-mono);font-size:.68rem;letter-spacing:1.5px;padding:8px 14px;border-left:4px solid var(--orange);
+}
+.about-copy p{color:#495164;margin-bottom:24px;}
+.mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px;}
+.mv-card{background:var(--steel);border-left:4px solid var(--blue);padding:18px;border-radius:4px;}
+.mv-card h4{font-size:1rem;margin-bottom:8px;color:var(--blue-deep);}
+.mv-card p{color:#5b6373;font-size:.9rem;margin:0;}
+.about-copy h3{margin-bottom:18px;font-size:1.2rem;}
+.why-list li{display:flex;gap:14px;margin-bottom:16px;align-items:flex-start;}
+.why-list .ico{font-size:1.3rem;flex-shrink:0;}
+.why-list strong{display:block;color:var(--blue-deep);margin-bottom:2px;}
+.why-list p{color:#5b6373;font-size:.9rem;margin:0;}
+
+/* =========================================================
+   SERVICES
+   ========================================================= */
+.services{background:var(--steel);}
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:28px;}
+.service-card{
+  background:var(--white);border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 4px 16px rgba(0,47,95,.08);transition:transform .25s ease, box-shadow .25s ease;
+}
+.service-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.service-card img{height:170px;width:100%;object-fit:cover;}
+.sc-body{padding:22px;position:relative;}
+.sc-icon{position:absolute;top:-24px;right:20px;background:var(--orange);color:var(--white);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;box-shadow:0 4px 10px rgba(255,122,0,.4);}
+.sc-body h3{font-size:1.05rem;margin-bottom:8px;}
+.sc-body p{color:#5b6373;font-size:.88rem;margin-bottom:14px;}
+.learn-more{color:var(--blue);font-weight:600;font-size:.85rem;}
+.learn-more:hover{color:var(--orange);}
+
+/* =========================================================
+   PRODUCTS
+   ========================================================= */
+.product-toolbar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:36px;}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--steel);border:1px solid var(--steel-line);border-radius:30px;padding:10px 18px;flex:1;min-width:240px;max-width:360px;}
+.search-box svg{color:#7a8296;flex-shrink:0;}
+.search-box input{border:none;background:none;outline:none;width:100%;font-size:.9rem;}
+.filter-box{display:flex;flex-wrap:wrap;gap:10px;}
+.filter-btn{
+  padding:8px 16px;border-radius:20px;border:1px solid var(--steel-line);background:var(--white);
+  font-size:.82rem;font-weight:500;color:var(--ink);transition:.2s;
+}
+.filter-btn:hover{border-color:var(--blue);}
+.filter-btn.active{background:var(--blue);border-color:var(--blue);color:var(--white);}
+
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:28px;}
+.no-results{text-align:center;color:#7a8296;padding:40px 0;}
+
+.product-card{
+  background:var(--white);border:1px solid var(--steel-line);border-radius:var(--radius);
+  overflow:hidden;position:relative;transition:transform .25s ease, box-shadow .25s ease;
+  cursor:pointer;
+}
+.product-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent;}
+.product-card .rivet{position:absolute;width:8px;height:8px;background:var(--steel-line);border-radius:50%;z-index:2;}
+.product-card .rivet.tl{top:8px;left:8px;}
+.product-card .rivet.tr{top:8px;right:8px;}
+.pc-img-wrap{position:relative;height:190px;overflow:hidden;background:var(--steel);}
+.pc-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+.product-card:hover .pc-img-wrap img{transform:scale(1.08);}
+.pc-cat{position:absolute;top:10px;left:10px;background:var(--orange);color:var(--white);font-family:var(--font-mono);font-size:.65rem;letter-spacing:.5px;padding:4px 10px;border-radius:3px;}
+.pc-body{padding:18px 20px 20px;}
+.pc-body h3{font-size:1rem;margin-bottom:6px;}
+.pc-body p{color:#5b6373;font-size:.86rem;margin-bottom:16px;min-height:42px;}
+.pc-actions{display:flex;gap:10px;}
+.pc-actions button{
+  flex:1;padding:9px 0;border-radius:4px;font-size:.8rem;font-weight:600;text-align:center;
+}
+.pc-view{background:var(--blue);color:var(--white);}
+.pc-view:hover{background:var(--blue-deep);}
+.pc-inquire{border:1px solid var(--orange);color:var(--orange);background:none;}
+.pc-inquire:hover{background:var(--orange);color:var(--white);}
+
+/* =========================================================
+   GALLERY (masonry)
+   ========================================================= */
+.gallery-filter{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;}
+.gfilter-btn{padding:8px 16px;border-radius:20px;border:1px solid var(--steel-line);background:var(--white);font-size:.82rem;font-weight:500;}
+.gfilter-btn.active{background:var(--orange);border-color:var(--orange);color:var(--white);}
+.masonry{column-count:3;column-gap:18px;}
+.masonry-item{break-inside:avoid;margin-bottom:18px;position:relative;border-radius:var(--radius);overflow:hidden;cursor:pointer;}
+.masonry-item img{width:100%;display:block;transition:transform .4s ease;}
+.masonry-item:hover img{transform:scale(1.06);}
+.mi-overlay{
+  position:absolute;inset:0;background:linear-gradient(to top,rgba(0,47,95,.85),transparent 60%);
+  opacity:0;transition:opacity .25s ease;display:flex;align-items:flex-end;padding:16px;
+}
+.masonry-item:hover .mi-overlay{opacity:1;}
+.mi-overlay span{color:var(--white);font-weight:600;font-size:.9rem;}
+
+/* =========================================================
+   PROJECTS
+   ========================================================= */
+.projects{background:var(--steel);}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;}
+.project-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 16px rgba(0,47,95,.08);}
+.project-card img{height:210px;width:100%;object-fit:cover;}
+.project-info{padding:20px;}
+.project-info h4{font-size:1.02rem;margin-bottom:6px;}
+.project-info p{color:#5b6373;font-size:.88rem;}
+
+/* =========================================================
+   TESTIMONIALS
+   ========================================================= */
+.testi-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;}
+.testi-card{
+  scroll-snap-align:start;flex:0 0 320px;background:var(--white);border:1px solid var(--steel-line);
+  border-radius:var(--radius);padding:26px;
+}
+.stars{color:var(--orange);letter-spacing:2px;margin-bottom:12px;}
+.testi-card p{color:#495164;font-size:.92rem;margin-bottom:18px;font-style:italic;}
+.testi-card strong{display:block;color:var(--blue-deep);}
+.testi-card span{font-size:.8rem;color:#7a8296;}
+
+/* =========================================================
+   FAQ
+   ========================================================= */
+.faq-list{max-width:760px;margin:0 auto;}
+.faq-item{border-bottom:1px solid var(--steel-line);}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 4px;font-weight:600;color:var(--blue-deep);font-size:.98rem;text-align:left;}
+.faq-q span{color:var(--orange);font-size:1.3rem;transition:transform .25s ease;}
+.faq-item.open .faq-q span{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.faq-item.open .faq-a{max-height:200px;}
+.faq-a p{color:#5b6373;padding:0 4px 20px;font-size:.9rem;}
+
+/* =========================================================
+   CONTACT / INQUIRY
+   ========================================================= */
+.contact-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;}
+.inquiry-form{
+  background:rgba(232,236,241,.6);backdrop-filter:blur(10px);border:1px solid var(--steel-line);
+  border-radius:var(--radius);padding:32px;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.field{margin-bottom:18px;}
+.field label{display:block;font-size:.82rem;font-weight:600;color:var(--blue-deep);margin-bottom:6px;}
+.field input,.field textarea{
+  width:100%;padding:11px 14px;border:1px solid var(--steel-line);border-radius:4px;background:var(--white);
+  font-size:.92rem;transition:border-color .2s ease;
+}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--blue);}
+.field.invalid input{border-color:#e04444;}
+.form-error{color:#e04444;font-size:.85rem;margin-bottom:14px;}
+.submit-btn{width:100%;justify-content:center;}
+
+.contact-side{display:flex;flex-direction:column;gap:18px;}
+.contact-card{background:var(--white);border:1px solid var(--steel-line);border-radius:var(--radius);padding:20px;}
+.contact-card h4{font-size:.95rem;margin-bottom:10px;}
+.contact-card p{color:#5b6373;font-size:.9rem;}
+.contact-card a{display:block;color:#495164;font-size:.9rem;margin-bottom:8px;}
+.contact-card a:hover{color:var(--blue);}
+.map-wrap{border-radius:var(--radius);overflow:hidden;border:1px solid var(--steel-line);}
+.directions-btn{display:block;text-align:center;border-radius:0;color:var(--blue);border-color:var(--steel-line);background:var(--white);}
+.directions-btn:hover{background:var(--steel);}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer{background:var(--charcoal);color:rgba(255,255,255,.75);padding:60px 24px 0;}
+.footer-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:40px;}
+.footer-brand img{width:46px;border-radius:50%;margin-bottom:14px;}
+.footer-brand p{font-size:.88rem;max-width:280px;}
+.footer-links h5,.footer-contact h5{color:var(--white);margin-bottom:14px;font-family:var(--font-display);letter-spacing:1px;font-size:.85rem;}
+.footer-links a{display:block;font-size:.88rem;margin-bottom:10px;}
+.footer-links a:hover{color:var(--orange);}
+.footer-contact p{font-size:.88rem;line-height:1.9;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);text-align:center;padding:18px;font-size:.8rem;}
+
+/* =========================================================
+   FLOATING ACTIONS
+   ========================================================= */
+.floating-actions{position:fixed;left:20px;bottom:20px;display:flex;flex-direction:column;gap:12px;z-index:900;}
+.fab{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);box-shadow:var(--shadow-md);transition:transform .2s ease;}
+.fab:hover{transform:scale(1.1);}
+.fab-whatsapp{background:#25D366;}
+.fab-call{background:var(--blue);}
+.fab-email{background:var(--orange);}
+
+#scrollTop{
+  position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;
+  background:var(--blue-deep);color:var(--white);font-size:1.2rem;box-shadow:var(--shadow-md);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:.3s;z-index:900;
+}
+#scrollTop.show{opacity:1;visibility:visible;transform:translateY(0);}
+
+/* =========================================================
+   MODAL / LIGHTBOX
+   ========================================================= */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(10,15,25,.82);z-index:2000;
+  display:flex;align-items:center;justify-content:center;padding:24px;
+  opacity:0;visibility:hidden;transition:opacity .3s ease, visibility .3s ease;
+}
+.modal-overlay.open{opacity:1;visibility:visible;}
+.modal-box{
+  background:var(--white);border-radius:8px;max-width:980px;width:100%;max-height:90vh;overflow-y:auto;
+  position:relative;transform:scale(.94);transition:transform .3s ease;
+}
+.modal-overlay.open .modal-box{transform:scale(1);}
+.modal-close{position:absolute;top:14px;right:16px;font-size:1.8rem;color:var(--ink);z-index:5;line-height:1;}
+.modal-body{display:grid;grid-template-columns:1.1fr 1fr;}
+.modal-media{position:relative;background:var(--charcoal);display:flex;align-items:center;justify-content:center;min-height:340px;overflow:hidden;}
+.modal-media img{max-height:420px;object-fit:contain;transition:transform .25s ease;}
+.mnav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;background:rgba(255,255,255,.15);color:var(--white);border-radius:50%;font-size:1.4rem;}
+.mnav:hover{background:var(--orange);}
+.mprev{left:10px;} .mnext{right:10px;}
+.modal-tools{position:absolute;top:10px;left:10px;display:flex;gap:8px;}
+.modal-tools button{width:32px;height:32px;background:rgba(255,255,255,.15);color:var(--white);border-radius:4px;}
+.modal-tools button:hover{background:var(--orange);}
+.img-counter{position:absolute;bottom:10px;right:14px;color:var(--white);font-family:var(--font-mono);font-size:.75rem;background:rgba(0,0,0,.4);padding:3px 10px;border-radius:20px;}
+.modal-info{padding:30px;}
+.modal-cat{display:inline-block;background:var(--orange);color:var(--white);font-family:var(--font-mono);font-size:.65rem;padding:4px 10px;border-radius:3px;margin-bottom:12px;}
+.modal-info h3{font-size:1.3rem;margin-bottom:10px;}
+.modal-info>p{color:#5b6373;font-size:.9rem;margin-bottom:18px;}
+.spec-table{width:100%;border-collapse:collapse;margin-bottom:18px;font-family:var(--font-mono);font-size:.8rem;}
+.spec-table td{padding:7px 4px;border-bottom:1px solid var(--steel-line);}
+.spec-table td:first-child{color:#7a8296;width:45%;}
+.spec-table td:last-child{color:var(--blue-deep);font-weight:600;}
+.modal-tags{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px;}
+.modal-tags strong{display:block;font-size:.8rem;color:var(--blue-deep);margin-bottom:6px;}
+.modal-tags p{font-size:.83rem;color:#5b6373;}
+.modal-actions{display:flex;flex-wrap:wrap;gap:10px;}
+.modal-actions .btn{padding:10px 16px;font-size:.82rem;}
+.thumb-strip{display:flex;gap:8px;padding:14px;border-top:1px solid var(--steel-line);overflow-x:auto;}
+.thumb-strip img{width:56px;height:56px;object-fit:cover;border-radius:4px;cursor:pointer;opacity:.55;transition:.2s;border:2px solid transparent;}
+.thumb-strip img:hover,.thumb-strip img.active{opacity:1;border-color:var(--orange);}
+
+/* =========================================================
+   SCROLL REVEAL
+   ========================================================= */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease, transform .6s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width:980px){
+  .about-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .modal-body{grid-template-columns:1fr;}
+  .footer-inner{grid-template-columns:1fr 1fr;}
+  .masonry{column-count:2;}
+}
+@media (max-width:760px){
+  #mainNav{
+    position:fixed;top:66px;left:0;right:0;background:var(--white);
+    max-height:0;overflow:hidden;transition:max-height .35s ease;box-shadow:0 8px 20px rgba(0,47,95,.1);
+  }
+  #mainNav.open{max-height:400px;}
+  #mainNav ul{flex-direction:column;padding:10px 24px 20px;gap:4px;}
+  .nav-link{display:block;padding:12px 0;border-bottom:1px solid var(--steel-line);}
+  .nav-cta{display:none;}
+  #hamburger{display:flex;}
+  .hero-stats{grid-template-columns:repeat(2,1fr);}
+  .form-row{grid-template-columns:1fr;}
+  .footer-inner{grid-template-columns:1fr;text-align:left;}
+  .masonry{column-count:1;}
+}
+
+</style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-gear"></div>
+    <span>Sanku Marin And Engineering Work</span>
+  </div>
+</div>
+
+<!-- Navbar -->
+<header id="navbar">
+  <div class="nav-wrap">
+    <a href="#home" class="brand">
+      <img src="images/logo.jpg" alt="Sitaram Engineering Works logo">
+      <div class="brand-text">
+        <strong>SANKU MARIN</strong>
+        <span> AND ENGINEERING WORKS</span>
+      </div>
+    </a>
+    <nav id="mainNav">
+      <ul>
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About Us</a></li>
+        <li><a href="#products" class="nav-link">Products</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="tel:+919909711223" class="nav-cta">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+      Call Now
+    </a>
+    <button id="hamburger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <p class="eyebrow">EST. WORKSHOP · BHAVNAGAR, GUJARAT</p>
+    <h1>Engineering Excellence.<br><span class="accent">Precision</span> Manufacturing.<br>Trusted Industrial Solutions.</h1>
+    <p class="hero-sub">From all types of industrial machinery, gears, pumps, and riveting machines to precision engineering and custom fabrication — we deliver reliable manufacturing solutions for every industrial requirement.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn btn-primary">View Products</a>
+      <a href="#contact" class="btn btn-outline">Get Quote</a>
+      <a href="https://wa.me/919909711223?text=Hello%2C%20I%20am%20interested%20in%20your%20products." target="_blank" class="btn btn-whatsapp">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.8-1.5C8.3 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.7.8 1.9.1.2.1.4 0 .6-.1.2-.2.3-.3.5-.2.2-.3.3-.5.5-.2.2-.3.4-.1.7.2.3.9 1.5 1.9 2.4 1.3 1.2 2.4 1.5 2.7 1.7.3.2.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.7.8.2.1.4.2.4.3.1.2.1.7-.1 1.3z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="counter" data-count="500">0</span><small>Happy Clients</small></div>
+      <div class="stat"><span class="counter" data-count="1200">0</span><small>Projects Completed</small></div>
+      <div class="stat"><span class="counter" data-count="18">0</span><small>Years Experience</small></div>
+      <div class="stat"><span class="counter" data-count="340">0</span><small>Machines Installed</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="section about">
+  <div class="section-head">
+    <p class="eyebrow">ABOUT THE WORKSHOP</p>
+    <h2>Built on the shop floor, <span class="accent">not</span> in a boardroom.</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-media">
+      <img src="images/pulley-shaft.jpg" alt="Machined pulley and shaft assembly at Sitaram Engineering Works">
+      <div class="plate">Sanku Marin And Engineering · SINCE INCEPTION</div>
+    </div>
+    <div class="about-copy">
+      <p>Sanku Marin And Engineering Work is a Gujarat-based manufacturer of hydraulic presses, precision-turned components and custom fabricated industrial equipment. Every machine that leaves our shop is built, tested and signed off by the same hands that machined it.</p>
+      <div class="mv-grid">
+        <div class="mv-card"><h4>Our Mission</h4><p>Deliver rugged, precisely engineered machinery that Indian manufacturers can depend on for decades, not just quarters.</p></div>
+        <div class="mv-card"><h4>Our Vision</h4><p>To be the workshop other fabricators call when a job needs to be right the first time.</p></div>
+      </div>
+      <h3>Why Choose Us</h3>
+      <ul class="why-list">
+        <li><span class="ico">⚙</span><div><strong>Skilled Engineers</strong><p>Career machinists and welders, not subcontracted labour.</p></div></li>
+        <li><span class="ico">🏭</span><div><strong>Latest Machinery</strong><p>Lathes, presses and grinding equipment maintained to tight tolerances.</p></div></li>
+        <li><span class="ico">✔</span><div><strong>Quality Assurance</strong><p>Every component is dimensionally checked before it ships.</p></div></li>
+        <li><span class="ico">🚚</span><div><strong>Fast Delivery</strong><p>Realistic timelines, held to.</p></div></li>
+        <li><span class="ico">🤝</span><div><strong>Customer Satisfaction</strong><p>We stand behind installations with after-sales support.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="section services">
+  <div class="section-head">
+    <p class="eyebrow">WHAT WE DO</p>
+    <h2>Services engineered <span class="accent">around your line</span></h2>
+  </div>
+  <div class="service-grid">
+    <div class="service-card">
+      <img src="images/hydraulic-press.jpg" alt="Hydraulic press machine">
+      <div class="sc-body">
+        <span class="sc-icon">🛠</span>
+        <h3>Hydraulic Press Machines</h3>
+        <p>Custom-built hydraulic presses fabricated and assembled in-house, sized to your tonnage requirement.</p>
+        <button class="learn-more" data-target="svc-hydraulic">Learn More →</button>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="images/lathe-bushings.jpg" alt="High-Precision Val Machining">
+      <div class="sc-body">
+        <span class="sc-icon">🔩</span>
+        <h3> Val turning</h3>
+        <p>Turning, boring and threading in steel, brass and aluminium to tight tolerance specs.</p>
+        <button class="learn-more" data-target="svc-lathe">Learn More →</button>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="images/gearbox-housing.jpg" alt="Fabricated gearbox housing">
+      <div class="sc-body">
+        <span class="sc-icon">🏗</span>
+        <h3>Fabrication</h3>
+        <p>Structural and sheet fabrication — frames, housings, platforms and support structures.</p>
+        <button class="learn-more" data-target="svc-fab">Learn More →</button>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="images/storage-silos.jpg" alt="Industrial storage tanks and silos">
+      <div class="sc-body">
+        <span class="sc-icon">🛢</span>
+        <h3>Industrial Tanks</h3>
+        <p>Elevated storage silos and process tanks with platform, staircase and agitator mounts.</p>
+        <button class="learn-more" data-target="svc-tanks">Learn More →</button>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="images/filter-press-plant.jpg" alt="Oil extraction and filter press plant">
+      <div class="sc-body">
+        <span class="sc-icon">🛢</span>
+        <h3>Food Processing Equipment</h3>
+        <p>Industrial Chemical Processing Plant / Mixing & Reaction System</p>
+        <button class="learn-more" data-target="svc-food">Learn More →</button>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="images/pulverizer-machine.jpg" alt="Industrial pulverizer machine">
+      <div class="sc-body">
+        <span class="sc-icon">📐</span>
+        <h3>Custom Engineering</h3>
+        <p>One-off machine builds designed around your process, from concept sketch to commissioning.</p>
+        <button class="learn-more" data-target="svc-custom">Learn More →</button>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="images/rotor-basket.jpg" alt="Grinder rotor basket assembly">
+      <div class="sc-body">
+        <span class="sc-icon">🔧</span>
+        <h3>palvenaizar Machine</h3>
+        <p>Rotor, shaft and bearing housing repair for grinding and pulverizing equipment.</p>
+        <button class="learn-more" data-target="svc-repair">Learn More →</button>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="images/flange-component.jpg" alt="Machined flange and seal component">
+      <div class="sc-body">
+        <span class="sc-icon">📦</span>
+        <h3>Installation Services</h3>
+        <p>On-site assembly, alignment and commissioning of delivered machinery.</p>
+        <button class="learn-more" data-target="svc-install">Learn More →</button>
+      </div>
+    </div>
+      <div class="service-card">
+      <img src="images/CNC Lathe Machine.jpg" alt="Machined flange and seal component">
+      <div class="sc-body">
+        <span class="sc-icon">🔧</span>
+        <h3>Industrial CNC Machining Center</h3>
+        <p>On-site assembly, alignment and commissioning of delivered machinery.</p>
+        <button class="learn-more" data-target="svc-install">Learn More →</button>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="images/Heavy Duty Lathe Machine.jpg" alt="Machined flange and seal component">
+      <div class="sc-body">
+        <span class="sc-icon">🔧</span>
+        <h3>Heavy Duty Turning Machine</h3>
+        <p>On-site assembly, alignment and commissioning of delivered machinery.</p>
+        <button class="learn-more" data-target="svc-install">Learn More →</button>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="images/Ring Bending Machine.jpg" alt="Machined flange and seal component">
+      <div class="sc-body">
+        <span class="sc-icon">🔧</span>
+        <h3>Ring Bending Machine</h3>
+        <p>Heavy-duty ring bending machine for accurate bending of pipes, flat bars, and metal sections into circular shapes.</p>
+        <button class="learn-more" data-target="svc-install">Learn More →</button>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="images/Febrication.jpg" alt="Machined flange and seal component">
+      <div class="sc-body">
+        <span class="sc-icon">🔧</span>
+        <h3>Febrication</h3>
+        <p>Custom fabrication of industrial machines, steel structures, tanks, frames, and engineering components with high-quality workmanship.</p>
+        <button class="learn-more" data-target="svc-install">Learn More →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section id="products" class="section products">
+  <div class="section-head">
+    <p class="eyebrow">CATALOGUE</p>
+    <h2>Products &amp; <span class="accent">Machinery</span></h2>
+    <p class="section-note">Click any product to see full specifications, applications and materials.</p>
+  </div>
+
+  <div class="product-toolbar">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3c1-1.1 1.6-2.6 1.6-4.2C16 6 13.3 3.5 10 3.5S4 6 4 9.5 6.7 15.5 10 15.5c1.6 0 3.1-.6 4.2-1.6l.3.3v.8l4.3 4.3 1.3-1.3L15.5 14zm-5.5 0c-2.5 0-4.5-2-4.5-4.5S7.5 5 10 5s4.5 2 4.5 4.5S12.5 14 10 14z"/></svg>
+      <input type="text" id="productSearch" placeholder="Search products, machines, categories...">
+    </div>
+    <div class="filter-box" id="filterBox">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="hydraulic">Hydraulic Machines</button>
+      <button class="filter-btn" data-filter="fabrication">Fabrication</button>
+      <button class="filter-btn" data-filter="precision">Precision Parts</button>
+      <button class="filter-btn" data-filter="tanks">Tanks</button>
+      <button class="filter-btn" data-filter="components">Industrial Components</button>
+    </div>
+  </div>
+
+  <div class="product-grid" id="productGrid"><!-- injected by JS --></div>
+  <p class="no-results" id="noResults" hidden>No products match your search. Try another keyword.</p>
+</section>
+
+<!-- Gallery -->
+<section id="gallery" class="section gallery">
+  <div class="section-head">
+    <p class="eyebrow">SHOP FLOOR</p>
+    <h2>Image <span class="accent">Gallery</span></h2>
+  </div>
+  <div class="gallery-filter">
+    <button class="gfilter-btn active" data-gfilter="all">All</button>
+    <button class="gfilter-btn" data-gfilter="hydraulic">Press</button>
+    <button class="gfilter-btn" data-gfilter="precision">Machining</button>
+    <button class="gfilter-btn" data-gfilter="tanks">Tanks &amp; Plant</button>
+    <button class="gfilter-btn" data-gfilter="food">Food Machinery</button>
+  </div>
+  <div class="masonry" id="masonryGrid"><!-- injected by JS --></div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="section projects">
+  <div class="section-head">
+    <p class="eyebrow">CASE WORK</p>
+    <h2>Recent <span class="accent">Projects</span></h2>
+  </div>
+  <div class="project-grid">
+    <div class="project-card">
+      <img src="images/storage-silos.jpg" alt="Elevated storage silo installation">
+      <div class="project-info"><h4>Industrial Mixing Plant</h4><p>Custom-engineered industrial mixing and storage tank system designed for efficient blending, processing, and handling of chemicals, food products, paints, adhesives, pharmaceuticals, and other industrial materials.</p></div>
+    </div>
+    <div class="project-card">
+      <img src="images/filter-press-plant.jpg" alt="Oil extraction filter press plant">
+      <div class="project-info"><h4>Industrial Mixing Plant</h4><p>Custom-designed industrial mixing and processing plant featuring agitator tanks, storage vessels, and filtration systems for efficient chemical, food, pharmaceutical, and industrial manufacturing applications.</p></div>
+    </div>
+    <div class="project-card">
+      <img src="images/hydraulic-press.jpg" alt="Custom hydraulic press installation">
+      <div class="project-info"><h4>Workshop Hydraulic Press Build</h4><p>Heavy-frame hydraulic press fabricated for bearing and bush removal work.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section testimonials">
+  <div class="section-head">
+    <p class="eyebrow">CLIENT WORD</p>
+    <h2>What <span class="accent">clients</span> say</h2>
+  </div>
+  <div class="testi-track" id="testiTrack">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"The hydraulic press they built for our unit has run daily for two years without a single breakdown."</p>
+      <strong>Rajesh Patel</strong><span>Patel Auto Components</span>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Our storage silo platform was delivered on schedule and the fabrication quality is excellent."</p>
+      <strong>Mahesh Solanki</strong><span>Solanki Agro Foods</span>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★☆</div>
+      <p>"Precision on the turned bushings was spot on — assembled first try, no rework needed."</p>
+      <strong>Ketan Joshi</strong><span>Joshi Machine Tools</span>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Reliable repair turnaround on our pulverizer rotor kept our line down for less than a day."</p>
+      <strong>Nilesh Vora</strong><span>Vora Grinding Mills</span>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq">
+  <div class="section-head">
+    <p class="eyebrow">QUESTIONS</p>
+    <h2>Frequently Asked</h2>
+  </div>
+  <div class="faq-list" id="faqList">
+    <div class="faq-item">
+      <button class="faq-q">Do you build custom-sized hydraulic presses? <span>+</span></button>
+      <div class="faq-a"><p>Yes. We design and fabricate presses to your tonnage, stroke and table-size requirement rather than offering only fixed models.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What materials do you machine? <span>+</span></button>
+      <div class="faq-a"><p>Mild steel, alloy steel, stainless steel, brass and aluminium are machined regularly on our lathes.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Can you install equipment at our site? <span>+</span></button>
+      <div class="faq-a"><p>Yes, our team handles on-site assembly, alignment and commissioning after delivery.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Do you repair third-party machines? <span>+</span></button>
+      <div class="faq-a"><p>Yes, we regularly repair rotors, shafts, bearing housings and hydraulic units regardless of original manufacturer.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How do I request a quotation? <span>+</span></button>
+      <div class="faq-a"><p>Use the inquiry form below, or reach us directly on WhatsApp or a phone call — we typically respond within one business day.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Inquiry Form + Contact -->
+<section id="contact" class="section contact">
+  <div class="section-head">
+    <p class="eyebrow">GET IN TOUCH</p>
+    <h2>Request a <span class="accent">Quote</span></h2>
+  </div>
+  <div class="contact-grid">
+    <form id="inquiryForm" class="inquiry-form" novalidate>
+      <div class="form-row">
+        <div class="field"><label for="fname">Full Name *</label><input type="text" id="fname" required></div>
+        <div class="field"><label for="fcompany">Company Name</label><input type="text" id="fcompany"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="fmobile">Mobile Number *</label><input type="tel" id="fmobile" required></div>
+        <div class="field"><label for="fwhatsapp">WhatsApp Number</label><input type="tel" id="fwhatsapp"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="femail">Email</label><input type="email" id="femail"></div>
+        <div class="field"><label for="fcity">City *</label><input type="text" id="fcity" required></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="fproduct">Product Name</label><input type="text" id="fproduct" placeholder="e.g. Hydraulic Press"></div>
+        <div class="field"><label for="fqty">Quantity</label><input type="text" id="fqty" placeholder="e.g. 2 units"></div>
+      </div>
+      <div class="field"><label for="frequirement">Requirement</label><input type="text" id="frequirement" placeholder="Briefly describe your requirement"></div>
+      <div class="field"><label for="fmessage">Message</label><textarea id="fmessage" rows="4"></textarea></div>
+      <div class="form-error" id="formError" hidden>Please fill all required fields marked with *.</div>
+      <button type="submit" class="btn btn-primary submit-btn">Send Inquiry</button>
+    </form>
+
+    <div class="contact-side">
+      <div class="contact-card">
+        <h4>Company Address</h4>
+        <p>Sitaram Engineering Works<br>GIDC Industrial Estate, Rajkot, Gujarat, India</p>
+      </div>
+      <div class="contact-card">
+        <h4>Reach Us</h4>
+        <a href="tel:+919909711223">📞 +91 99097 11223</a>
+        <a href="https://wa.me/919909711223" target="_blank">💬 WhatsApp Us</a>
+        <a href="mailto:makwanamitesh67170@gmail.com?subject=Industrial%20Product%20Inquiry">✉ makwanamitesh67170@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <h4>Business Hours</h4>
+        <p>Mon – Sat: 9:30 AM – 7:00 PM<br>Sunday: Closed</p>
+      </div>
+      <div class="map-wrap">
+        <iframe
+    src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3705.3375200299024!2d72.1295833!3d21.7671944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjHCsDQ2JzAxLjkiTiA3MsKwMDcnNDYuNSJF!5e0!3m2!1sen!2sin!4v1783074745330!5m2!1sen!2sin"
+    width="100%"
+    height="450"
+    style="border:0; border-radius:12px;"
+    allowfullscreen
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
+        <a class="btn btn-outline directions-btn" href="https://www.google.com/maps/place/21%C2%B046'01.9%22N+72%C2%B007'46.5%22E/@21.7671969,72.1270052,17z/data=!3m1!4b1!4m4!3m3!8m2!3d21.7671969!4d72.1295801?hl=en&entry=ttu&g_ep=EgoyMDI2MDYyOS4wIKXMDSoASAFQAw%3D%3D" target="_blank">Get Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="images/logo.jpg" alt="Sitaram Engineering Works logo">
+      <p>Sitaram Engineering Works — hydraulic press, precision machining &amp; industrial fabrication.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Quick Links</h5>
+      <a href="#about">About Us</a><a href="#products">Products</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+    </div>
+    <div class="footer-contact">
+      <h5>Contact</h5>
+      <p>+91 99097 11223<br>makwanamitesh67170@gmail.com<br>Bhavnagar, Gujarat, India</p>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="year"></span> Sitaram Engineering Works. All rights reserved.</div>
+</footer>
+
+<!-- Floating action buttons -->
+<div class="floating-actions">
+  <a href="https://wa.me/919909711223?text=Hello%2C%20I%20am%20interested%20in%20your%20products." target="_blank" class="fab fab-whatsapp" title="WhatsApp">
+    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.8-1.5C8.3 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.7.8 1.9.1.2.1.4 0 .6-.1.2-.2.3-.3.5-.2.2-.3.3-.5.5-.2.2-.3.4-.1.7.2.3.9 1.5 1.9 2.4 1.3 1.2 2.4 1.5 2.7 1.7.3.2.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.7.8.2.1.4.2.4.3.1.2.1.7-.1 1.3z"/></svg>
+  </a>
+  <a href="tel:+919909711223" class="fab fab-call" title="Call Now">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
+  </a>
+<a href="mailto:makwanamitesh67170@gmail.com?subject=Industrial%20Product%20Inquiry&body=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20products." class="fab fab-email" title="Email">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+</a>
+</div>
+<button id="scrollTop" title="Scroll to top">↑</button>
+
+<!-- Product Details / Lightbox Modal -->
+<div id="productModal" class="modal-overlay">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">×</button>
+    <div class="modal-body">
+      <div class="modal-media">
+        <button class="mnav mprev" id="modalPrev">‹</button>
+        <img id="modalImg" src="" alt="">
+        <button class="mnav mnext" id="modalNext">›</button>
+        <div class="modal-tools">
+          <button id="zoomIn" title="Zoom In">+</button>
+          <button id="zoomOut" title="Zoom Out">−</button>
+          <button id="fullscreenBtn" title="Full Screen">⛶</button>
+        </div>
+        <div class="img-counter" id="imgCounter">1 / 1</div>
+      </div>
+      <div class="modal-info">
+        <span class="modal-cat" id="modalCat">CATEGORY</span>
+        <h3 id="modalTitle">Product Name</h3>
+        <p id="modalDesc">Description</p>
+        <table class="spec-table" id="modalSpecs"></table>
+        <div class="modal-tags">
+          <div><strong>Applications</strong><p id="modalApps"></p></div>
+          <div><strong>Features</strong><p id="modalFeatures"></p></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="modalInquire">Inquiry</button>
+          <a class="btn btn-whatsapp" id="modalWhatsapp" href="#" target="_blank">WhatsApp</a>
+          <a class="btn btn-outline" id="modalCall" href="tel:+919909711223">Call</a>
+          <a class="btn btn-outline" id="modalEmail" href="#">Email</a>
+        </div>
+      </div>
+    </div>
+    <div class="thumb-strip" id="thumbStrip"></div>
+  </div>
+</div>
+
+<script>
+// Product catalogue data — single source of truth for grid, gallery, search, filter & modal
+const PRODUCTS = [
+  {
+    id: "hydraulic-press",
+    name: "Heavy Duty Hydraulic Press",
+    category: "hydraulic",
+    catLabel: "Hydraulic Machines",
+    img: "images/hydraulic-press.jpg",
+    short: "Workshop-grade hydraulic press for pressing, straightening and bush removal.",
+    desc: "A rugged, single-cylinder hydraulic press built on a welded steel frame for daily workshop duty. Designed for bearing removal, straightening and general pressing work with a hand-operated hydraulic pump unit.",
+    specs: { "Frame Type": "Welded steel H-frame", "Capacity": "20 - 50 Tonne", "Stroke": "150 mm", "Operation": "Manual hydraulic pump", "Table": "Adjustable height" },
+    applications: "Bearing & bush removal, shaft straightening, sheet metal pressing, general fabrication work.",
+    features: "Heavy welded frame, adjustable work table, replaceable ram seal, safety pressure relief valve.",
+    material: "Mild steel structural frame, hardened steel ram",
+    machineType: "Hydraulic Press"
+  },
+  {
+    id: "storage-silo",
+    name: "Elevated Storage Silo with Platform",
+    category: "tanks",
+    catLabel: "Tanks",
+    img: "images/storage-silos.jpg",
+    short: "Twin stainless steel storage silos with agitator drive and access platform.",
+    desc: "Elevated storage silo pair fabricated in stainless steel with conical discharge, mounted on a steel support platform with staircase access and safety railing. Includes agitator motor mounts.",
+    specs: { "Material": "Stainless Steel", "Configuration": "Twin tank, conical bottom", "Platform": "MS structural steel with staircase", "Drive": "Top-mounted agitator motor", "Access": "Railed staircase" },
+    applications: "Bulk material storage, process holding tanks, agro-processing plants, chemical storage.",
+    features: "Conical discharge for full drainage, elevated platform for gravity feed, corrosion-resistant construction.",
+    material: "Stainless steel tank, mild steel structural support",
+    machineType: "Storage Silo / Tank"
+  },
+  {
+    id: "filter-press-plant",
+    name: "Oil Extraction & Filter Press Line",
+    category: "food",
+    catLabel: "Food Machinery",
+    img: "images/filter-press-plant.jpg",
+    short: "Continuous-duty extraction plant with integrated plate filter press.",
+    desc: "A complete oil extraction setup combining an elevated extraction vessel with a manual plate-and-frame filter press for clarifying extracted oil, built for continuous plant operation.",
+    specs: { "Filter Type": "Plate & frame filter press", "Vessel": "Elevated extraction tank", "Frame": "Steel structural support", "Operation": "Semi-automatic" },
+    applications: "Edible oil extraction, oil filtration & clarification, agro-processing units.",
+    features: "Elevated gravity-fed design, manually operated filter plates, easy plate cleaning access.",
+    material: "Mild steel tank & frame, cloth filter plates",
+    machineType: "Extraction & Filter Press Line"
+  },
+  {
+    id: "flange-component",
+    name: "Precision Machined Flange with Seal",
+    category: "precision",
+    catLabel: "Precision Parts",
+    img: "images/flange-component.jpg",
+    short: "Threaded flange component with pressed-in rotary seal, precision turned.",
+    desc: "A precision-turned mounting flange featuring an internal thread and a pressed rotary shaft seal. Machined to tight tolerance for a true running fit in rotating equipment.",
+    specs: { "Material": "Alloy steel", "Finish": "Ground & polished bore", "Seal": "Rotary shaft seal fitted", "Tolerance": "±0.02 mm" },
+    applications: "Pump housings, gearbox flanges, rotating shaft assemblies.",
+    features: "Precision internal threading, fitted oil seal, corrosion-resistant finish.",
+    material: "Alloy steel with rubber shaft seal",
+    machineType: "Machined Flange Component"
+  },
+  {
+    id: "rotor-basket",
+    name: "Grinder Rotor & Screen Basket",
+    category: "food",
+    catLabel: "Food Machinery",
+    img: "images/rotor-basket.jpg",
+    short: "Cast rotor with perforated screen basket for pulverizing/grinding machines.",
+    desc: "A cast aluminium rotor assembly fitted with a perforated stainless screen basket, used inside pulverizing and grinding machines for spice, grain and masala processing.",
+    specs: { "Rotor Material": "Cast aluminium", "Screen": "Perforated stainless steel", "Teeth": "Hardened peripheral blades", "Mount": "Keyed shaft fit" },
+    applications: "Spice grinding, masala pulverizing, grain milling equipment.",
+    features: "Interchangeable screen basket, hardened cutting teeth, balanced rotor for smooth running.",
+    material: "Cast aluminium rotor, stainless steel screen",
+    machineType: "Pulverizer Rotor Assembly"
+  },
+  {
+    id: "lathe-bushings",
+    name: "Precision Turned Bushings (Steel & Brass)",
+    category: "precision",
+    catLabel: "Precision Parts",
+    img: "images/lathe-bushings.jpg",
+    short: "Custom lathe-turned bushings in steel and brass to customer drawing.",
+    desc: "Precision-turned tapered bushings produced on our centre lathes in both steel and brass, machined to customer-supplied drawings with fine surface finish on the bore and OD.",
+    specs: { "Materials": "Steel / Brass", "Process": "CNC & manual lathe turning", "Finish": "Fine bore finish", "Tolerance": "As per drawing (down to ±0.02 mm)" },
+    applications: "Bearing housings, shaft bushings, hydraulic cylinder components.",
+    features: "Made to customer drawing, dual material options, tight dimensional control.",
+    material: "EN8/EN9 steel or brass",
+    machineType: "Turned Bushing"
+  },
+  {
+    id: "pulverizer-machine",
+    name: "Industrial Pulverizer Machine",
+    category: "fabrication",
+    catLabel: "Fabrication",
+    img: "images/pulverizer-machine.jpg",
+    short: "Hopper-fed pulverizer with hinged access door and hardened rotor blades.",
+    desc: "A fully fabricated pulverizer machine with a top-loading hopper, hinged front access door for blade servicing, and a hardened four-blade rotor for fine grinding applications.",
+    specs: { "Body": "Fabricated MS shell", "Hopper": "Top-loading", "Access": "Hinged front door", "Rotor": "4-blade hardened rotor", "Finish": "Enamel painted" },
+    applications: "Grain, spice and mineral pulverizing, small-scale processing units.",
+    features: "Quick-access hinged door, replaceable rotor blades, compact footprint.",
+    material: "Mild steel fabricated body",
+    machineType: "Pulverizer / Grinding Machine"
+  },
+  {
+    id: "gearbox-housing",
+    name: "Fabricated Gearbox Drive Housing",
+    category: "components",
+    catLabel: "Industrial Components",
+    img: "images/gearbox-housing.jpg",
+    short: "Welded drive housing with pulley mount for belt-driven machinery.",
+    desc: "A fabricated drive housing with bearing block mounts and a pulley take-off, designed to transmit motor power into hopper-fed processing machines via a belt drive.",
+    specs: { "Body": "Welded steel housing", "Drive": "Belt & pulley take-off", "Bearing Mounts": "Pillow block type", "Finish": "Enamel painted" },
+    applications: "Belt-driven processing machines, conveyor drive units, pulverizer feed drives.",
+    features: "Accessible inspection hatch, pillow block bearing mounts, robust welded construction.",
+    material: "Mild steel fabricated housing",
+    machineType: "Drive Housing / Gearbox Frame"
+  },
+  {
+    id: "pulley-shaft",
+    name: "Multi-Groove Pulley & Shaft Assembly",
+    category: "components",
+    catLabel: "Industrial Components",
+    img: "images/pulley-shaft.jpg",
+    short: "Balanced multi-groove V-belt pulley mounted on a precision ground shaft.",
+    desc: "A balanced four-groove V-belt pulley keyed onto a precision-ground shaft with pillow block bearing, supplied ready to bolt into a belt-driven machine drive line.",
+    specs: { "Grooves": "4-groove V-belt pulley", "Shaft": "Precision ground steel", "Bearing": "Pillow block mounted", "Balance": "Dynamically balanced" },
+    applications: "Belt-driven pulverizers, crushers, conveyor drives.",
+    features: "Dynamically balanced for vibration-free running, keyed shaft fit, ready-to-install assembly.",
+    material: "Cast iron pulley, EN8 steel shaft",
+    machineType: "Pulley & Shaft Assembly"
+  }
+  
+];
+
+</script>
+<script>
+(function(){
+  "use strict";
+  const WHATSAPP_NUMBER = "919909711223";
+  const COMPANY_EMAIL = "makwanamitesh67170@gmail.com";
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- LOADER ---------- */
+  window.addEventListener('load', () => {
+    const loader = document.getElementById('loader');
+    setTimeout(() => loader.classList.add('hide'), 400);
+  });
+
+  /* ---------- NAVBAR ---------- */
+  const navbar = document.getElementById('navbar');
+  const hamburger = document.getElementById('hamburger');
+  const mainNav = document.getElementById('mainNav');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+    toggleScrollTop();
+    highlightActiveSection();
+  });
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mainNav.classList.toggle('open');
+  });
+  navLinks.forEach(l => l.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mainNav.classList.remove('open');
+  }));
+
+  function highlightActiveSection(){
+    const sections = ['home','about','products','services','gallery','projects','contact'];
+    let current = sections[0];
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 140) current = id;
+    });
+    navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+  }
+
+  /* ---------- SCROLL TOP ---------- */
+  const scrollTopBtn = document.getElementById('scrollTop');
+  function toggleScrollTop(){ scrollTopBtn.classList.toggle('show', window.scrollY > 500); }
+  scrollTopBtn.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+  /* ---------- ANIMATED COUNTERS ---------- */
+  const counters = document.querySelectorAll('.counter');
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:.5});
+  counters.forEach(c => counterObserver.observe(c));
+
+  function animateCounter(el){
+    const target = +el.dataset.count;
+    const duration = 1400;
+    const start = performance.now();
+    function tick(now){
+      const progress = Math.min((now - start) / duration, 1);
+      el.textContent = Math.floor(progress * target);
+      if (progress < 1) requestAnimationFrame(tick);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- SCROLL REVEAL ---------- */
+  const revealTargets = document.querySelectorAll('.section-head, .service-card, .product-card, .project-card, .about-media, .about-copy');
+  revealTargets.forEach(el => el.classList.add('reveal'));
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, {threshold:.12});
+  revealTargets.forEach(el => revealObserver.observe(el));
+
+  /* ---------- PRODUCT GRID RENDER ---------- */
+  const productGrid = document.getElementById('productGrid');
+  const noResults = document.getElementById('noResults');
+
+  function renderProducts(list){
+    productGrid.innerHTML = '';
+    if (!list.length){ noResults.hidden = false; return; }
+    noResults.hidden = true;
+    list.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'product-card reveal in';
+      card.dataset.id = p.id;
+      card.innerHTML = `
+        <span class="rivet tl"></span><span class="rivet tr"></span>
+        <div class="pc-img-wrap">
+          <span class="pc-cat">${p.catLabel}</span>
+          <img src="${p.img}" alt="${p.name}" loading="lazy">
+        </div>
+        <div class="pc-body">
+          <h3>${p.name}</h3>
+          <p>${p.short}</p>
+          <div class="pc-actions">
+            <button class="pc-view" data-id="${p.id}">View Details</button>
+            <button class="pc-inquire" data-id="${p.id}">Inquiry</button>
+          </div>
+        </div>`;
+      productGrid.appendChild(card);
+    });
+  }
+  renderProducts(PRODUCTS);
+
+  productGrid.addEventListener('click', e => {
+    const viewBtn = e.target.closest('.pc-view');
+    const inquireBtn = e.target.closest('.pc-inquire');
+    const card = e.target.closest('.product-card');
+    if (viewBtn || (card && !inquireBtn)) openModal(viewBtn ? viewBtn.dataset.id : card.dataset.id);
+    if (inquireBtn) openWhatsappInquiry(inquireBtn.dataset.id);
+  });
+
+  /* ---------- SEARCH + FILTER (Products) ---------- */
+  const searchInput = document.getElementById('productSearch');
+  const filterBtns = document.querySelectorAll('#filterBox .filter-btn');
+  let activeFilter = 'all';
+
+  function applyProductFilters(){
+    const q = searchInput.value.trim().toLowerCase();
+    const filtered = PRODUCTS.filter(p => {
+      const matchesFilter = activeFilter === 'all' || p.category === activeFilter;
+      const matchesSearch = !q || p.name.toLowerCase().includes(q) || p.catLabel.toLowerCase().includes(q) || p.machineType.toLowerCase().includes(q);
+      return matchesFilter && matchesSearch;
+    });
+    renderProducts(filtered);
+  }
+  searchInput.addEventListener('input', applyProductFilters);
+  filterBtns.forEach(btn => btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    applyProductFilters();
+  }));
+
+  /* ---------- GALLERY (masonry) ---------- */
+  const masonryGrid = document.getElementById('masonryGrid');
+  function renderGallery(list){
+    masonryGrid.innerHTML = '';
+    list.forEach(p => {
+      const item = document.createElement('div');
+      item.className = 'masonry-item';
+      item.dataset.id = p.id;
+      item.innerHTML = `<img src="${p.img}" alt="${p.name}" loading="lazy"><div class="mi-overlay"><span>${p.name}</span></div>`;
+      item.addEventListener('click', () => openModal(p.id));
+      masonryGrid.appendChild(item);
+    });
+  }
+  renderGallery(PRODUCTS);
+
+  document.querySelectorAll('.gfilter-btn').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.gfilter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.gfilter;
+    renderGallery(f === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === f));
+  }));
+
+  /* ---------- LEARN MORE (services -> scroll to matching products) ---------- */
+  const svcMap = {
+    'svc-hydraulic':'hydraulic-press','svc-lathe':'lathe-bushings','svc-fab':'pulverizer-machine',
+    'svc-tanks':'storage-silo','svc-food':'filter-press-plant','svc-custom':'flange-component',
+    'svc-repair':'rotor-basket','svc-install':'gearbox-housing'
+  };
+  document.querySelectorAll('.learn-more').forEach(btn => btn.addEventListener('click', () => {
+    const productId = svcMap[btn.dataset.target];
+    document.getElementById('products').scrollIntoView({behavior:'smooth'});
+    setTimeout(() => productId && openModal(productId), 500);
+  }));
+
+  /* ---------- MODAL / LIGHTBOX ---------- */
+  const modal = document.getElementById('productModal');
+  const modalImg = document.getElementById('modalImg');
+  const modalCat = document.getElementById('modalCat');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalSpecs = document.getElementById('modalSpecs');
+  const modalApps = document.getElementById('modalApps');
+  const modalFeatures = document.getElementById('modalFeatures');
+  const modalInquire = document.getElementById('modalInquire');
+  const modalWhatsapp = document.getElementById('modalWhatsapp');
+  const modalEmail = document.getElementById('modalEmail');
+  const imgCounter = document.getElementById('imgCounter');
+  const thumbStrip = document.getElementById('thumbStrip');
+  let currentIndex = 0;
+  let zoomLevel = 1;
+
+  function openModal(id){
+    currentIndex = PRODUCTS.findIndex(p => p.id === id);
+    if (currentIndex === -1) currentIndex = 0;
+    renderModal();
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    buildThumbs();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function renderModal(){
+    const p = PRODUCTS[currentIndex];
+    zoomLevel = 1;
+    modalImg.style.transform = 'scale(1)';
+    modalImg.src = p.img;
+    modalImg.alt = p.name;
+    modalCat.textContent = p.catLabel;
+    modalTitle.textContent = p.name;
+    modalDesc.textContent = p.desc;
+    modalSpecs.innerHTML = Object.entries(p.specs).map(([k,v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('')
+      + `<tr><td>Material</td><td>${p.material}</td></tr><tr><td>Machine Type</td><td>${p.machineType}</td></tr>`;
+    modalApps.textContent = p.applications;
+    modalFeatures.textContent = p.features;
+    imgCounter.textContent = `${currentIndex + 1} / ${PRODUCTS.length}`;
+    modalWhatsapp.href = buildWhatsappLink(p);
+    modalEmail.href = buildEmailLink(p);
+    updateActiveThumb();
+  }
+  function buildThumbs(){
+    thumbStrip.innerHTML = '';
+    PRODUCTS.forEach((p, i) => {
+      const img = document.createElement('img');
+      img.src = p.img;
+      img.alt = p.name;
+      img.className = i === currentIndex ? 'active' : '';
+      img.addEventListener('click', () => { currentIndex = i; renderModal(); });
+      thumbStrip.appendChild(img);
+    });
+  }
+  function updateActiveThumb(){
+    [...thumbStrip.children].forEach((img, i) => img.classList.toggle('active', i === currentIndex));
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowRight') nextImage();
+    if (e.key === 'ArrowLeft') prevImage();
+  });
+  function nextImage(){ currentIndex = (currentIndex + 1) % PRODUCTS.length; renderModal(); }
+  function prevImage(){ currentIndex = (currentIndex - 1 + PRODUCTS.length) % PRODUCTS.length; renderModal(); }
+  document.getElementById('modalNext').addEventListener('click', nextImage);
+  document.getElementById('modalPrev').addEventListener('click', prevImage);
+
+  document.getElementById('zoomIn').addEventListener('click', () => {
+    zoomLevel = Math.min(zoomLevel + 0.25, 2.5);
+    modalImg.style.transform = `scale(${zoomLevel})`;
+  });
+  document.getElementById('zoomOut').addEventListener('click', () => {
+    zoomLevel = Math.max(zoomLevel - 0.25, 1);
+    modalImg.style.transform = `scale(${zoomLevel})`;
+  });
+  document.getElementById('fullscreenBtn').addEventListener('click', () => {
+    const mediaBox = document.querySelector('.modal-media');
+    if (!document.fullscreenElement) mediaBox.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+
+  modalInquire.addEventListener('click', () => openWhatsappInquiry(PRODUCTS[currentIndex].id));
+
+  /* ---------- WHATSAPP / CALL / EMAIL HELPERS ---------- */
+  function buildWhatsappLink(p){
+    const msg = `Hello,\n\nI am interested in your product.\n\nProduct: ${p.name}\nCategory: ${p.catLabel}\n\nPlease share more details and pricing.`;
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  }
+  function buildEmailLink(p){
+    const subject = `Industrial Product Inquiry — ${p.name}`;
+    const body = `Hello,\n\nI am interested in your product: ${p.name} (${p.catLabel}).\nPlease share more details and pricing.\n\nThank you.`;
+    return `mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+  function openWhatsappInquiry(id){
+    const p = PRODUCTS.find(pr => pr.id === id);
+    if (p) window.open(buildWhatsappLink(p), '_blank');
+  }
+
+  /* ---------- FAQ ACCORDION ---------- */
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  /* ---------- INQUIRY FORM ---------- */
+  const form = document.getElementById('inquiryForm');
+  const formError = document.getElementById('formError');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const required = ['fname','fmobile','fcity'];
+    let valid = true;
+    required.forEach(id => {
+      const field = document.getElementById(id);
+      const wrapper = field.closest('.field');
+      if (!field.value.trim()){ valid = false; wrapper.classList.add('invalid'); }
+      else wrapper.classList.remove('invalid');
+    });
+    if (!valid){ formError.hidden = false; return; }
+    formError.hidden = true;
+
+    const data = {
+      name: document.getElementById('fname').value,
+      company: document.getElementById('fcompany').value,
+      mobile: document.getElementById('fmobile').value,
+      whatsapp: document.getElementById('fwhatsapp').value,
+      email: document.getElementById('femail').value,
+      city: document.getElementById('fcity').value,
+      product: document.getElementById('fproduct').value,
+      qty: document.getElementById('fqty').value,
+      requirement: document.getElementById('frequirement').value,
+      message: document.getElementById('fmessage').value
+    };
+    const msg = `Hello,\n\nI am interested in your product.\n\nName: ${data.name}\nCompany: ${data.company}\nPhone: ${data.mobile}\nCity: ${data.city}\nProduct: ${data.product}\nQuantity: ${data.qty}\nRequirement: ${data.requirement}\n${data.message}\n\nPlease contact me.`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    form.reset();
+  });
+
+})();
+
+</script>
+</body>
+</html>
